@@ -152,6 +152,8 @@ This rule has the following attributes:
 * `ecdsa_signatures`: A list of labels of ECDSA-signed digest files.
 * `rsa_signatures`: A list of labels of RSA-signed digest files.
 * `spx_signatures`: A list of labels of SPHINCS+ / SLH-DSA-signed message files.
+* `strict`: If this is set to `True` (default), the target will fail if **any** binary or signature is missing.
+  If `False`, then missing signatures only cause a warning, and that binary is skipped for signature attaching.
 
 To test these offline signing rules in a complete workflow, the `offline_fake_ecdsa_sign()`,  `offline_fake_rsa_sign()` and `offline_fake_spx_sign()` rules are available.
 Each rule takes the list of digest files to sign (`srcs`) and their respective private `rsa_key` / `ecdsa_key` / `spx_key` to sign the image.
